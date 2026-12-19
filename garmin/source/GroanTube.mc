@@ -8,10 +8,11 @@ import Toybox.Timer;
 import Toybox.WatchUi;
 
 // The forearm is the tube. The accelerometer's x axis runs from 9 o'clock to 3 o'clock,
-// which on the left wrist is elbow to hand, and an axis pointing up reads +1000 mG. So
-// with the hand pointing down, x reads −1000 and gravity pulls the weight to the hand.
-// If the weight slides uphill on screen, the sign is the other way: flip this.
-const GRAVITY_SIGN = -1.0;
+// which on the left wrist is elbow to hand, and reads positive when that end points down
+// (Garmin's AccelMag sample rolls its ball toward +x). So with the hand pointing down, x
+// reads about +1000 and gravity pulls the weight to the hand. If the weight slides uphill
+// on screen, the sign is the other way: flip this.
+const GRAVITY_SIGN = 1.0;
 
 class Preset {
     var name as String;
@@ -99,8 +100,8 @@ class GroanTube {
         }
     }
 
+    // Readings come from Sensor.getInfo() each tick, as in Garmin's AccelMag sample.
     function start() as Void {
-        Sensor.enableSensorEvents(method(:onSensor));
         _lastMs = System.getTimer();
         var t = new Timer.Timer();
         t.start(method(:onTick), TICK_MS, true);
@@ -113,12 +114,8 @@ class GroanTube {
             t.stop();
             _timer = null;
         }
-        Sensor.enableSensorEvents(null);
         Application.Storage.setValue("groans", groans);
     }
-
-    // Keeps the sensors awake; the readings themselves come from Sensor.getInfo().
-    function onSensor(info as Sensor.Info) as Void {}
 
     function preset() as Preset {
         return presets[presetIndex];

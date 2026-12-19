@@ -4,8 +4,9 @@ A Connect IQ watch app: your forearm is the groan tube. Raise your hand and the 
 slides toward your elbow with a rising groan; lower it and it slides back with a sagging
 one. Each end lands with a knock on your wrist.
 
-> **Status:** written without the Connect IQ SDK at hand. The source parses and its logic
-> was checked in a simulation, but it hasn't been compiled or run on a watch yet. See
+> **Status:** passes a strict type check against the Connect IQ SDK 9.3.1 API, and its
+> logic was checked in a simulation. It hasn't been compiled into a `.prg` or run on a
+> watch yet: that needs the SDK Manager's device files, which need a Garmin sign-in. See
 > [Check on a real watch](#check-on-a-real-watch).
 
 ## Controls
@@ -51,8 +52,8 @@ monkeyc -f monkey.jungle -d fr965 -o bin/GroanTubes.prg -y /path/to/developer_ke
 monkeydo bin/GroanTubes.prg fr965   # runs it in the simulator (start the simulator first)
 ```
 
-The watches it builds for are listed in `manifest.xml`. Add yours with **Monkey C: Edit
-Products**.
+The watches it builds for are listed in `manifest.xml` (any with Connect IQ 3.1 or later
+can run it). Add yours with **Monkey C: Edit Products**.
 
 ## Files
 
@@ -69,12 +70,11 @@ Products**.
 These couldn't be tried without a watch. Check them the first time it runs:
 
 - **Which way is down.** Point your hand at the floor: the weight should slide to the
-  hand end of the tube (3 o'clock on the left wrist). If it goes the other way, flip
-  `GRAVITY_SIGN` in `source/GroanTube.mc`.
+  hand end of the tube (3 o'clock on the left wrist). The sign comes from Garmin's
+  AccelMag sample, not a measurement. If it goes the other way, flip `GRAVITY_SIGN` in
+  `source/GroanTube.mc`.
 - **Accelerometer rate.** The app polls `Sensor.getInfo().accel` every 50 ms. If the
   weight moves in jerks about once a second, that watch updates it too slowly.
 - **Replanned groans.** A new `Attention.playTone` call should cut off the one that's
   playing. If groans stack up or keep going after the weight stops, that's not the case.
 - **Pitches.** Tune `pitch` and `glide` per sound in `GroanTube.initialize()` by ear.
-- **Product ids.** If the compiler rejects one in `manifest.xml`, remove it or pick the
-  right one with **Monkey C: Edit Products**.
