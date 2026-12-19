@@ -452,8 +452,19 @@ window.addEventListener("pagehide", () => {
 });
 document.addEventListener("freeze", stopAudio);
 
+// The worker caches the whole app, so after one visit it opens offline (see public/sw.js).
+// Browsers only look for a new worker on a page load, and a home-screen app can sit in
+// the background for days without one, so look again whenever the app comes back. A new
+// deploy downloads in the background and shows on the next open; this page never reloads.
 if ("serviceWorker" in navigator && import.meta.env.PROD) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker
+      .register("./sw.js")
+      .then((reg) => {
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) reg.update().catch(() => {});
+        });
+      })
+      .catch(() => {});
   });
 }

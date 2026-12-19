@@ -24,8 +24,8 @@ use **Add to Home Screen** to install it.
   quieter: the same asymmetry a real tube has.
 - **Sounds.** *Groan* (a standard 40 cm tube), *Big tube* (longer and lower) and
   *Moo* (lower and darker, sagging in pitch both ways).
-- **PWA.** Manifest, offline service worker, portrait lock, screen wake lock while
-  open.
+- **PWA.** Works offline after one visit, and opens from the phone's cache without
+  waiting on the network. Also: manifest, portrait lock, screen wake lock while open.
 
 No motion sensor (desktop)? Drag to tilt the tube, or press **Flip** / Space / ← →.
 

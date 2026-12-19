@@ -18,7 +18,8 @@ time. It's Vite + TypeScript with no framework, deployed to GitHub Pages.
 | `src/celebrate.ts` | Milestone celebrations (confetti canvas, banner) |
 | `src/stats.ts`, `src/stats-view.ts` | Lifetime stats (localStorage) and the stats strip and sheet |
 | `src/style.css` | Layout and the per-sound tube skins (`body[data-skin=…]`) |
-| `public/` | Manifest, service worker, icons, `.nojekyll` |
+| `public/` | Manifest, service worker (`sw.js`), icons, `.nojekyll` |
+| `vite.config.ts` | Relative base, and the build step that writes the file list into `sw.js` |
 | `.github/workflows/` | Production deploy, PR previews, commit checks |
 
 ## Commands
@@ -40,7 +41,9 @@ Motion sensors need HTTPS or `localhost`. Use a PR preview to test on a phone.
 4. **Preview:** `preview.yml` builds the branch and publishes it to
    `https://abbondanzo.github.io/groan-tubes/pr-preview/pr-<number>/`, then posts the
    link as a PR comment. It updates on every push and is deleted when the PR closes.
-   Fork PRs get no preview.
+   Fork PRs get no preview. The app opens from its offline cache, so after a push the
+   first reload of a preview you've already opened still shows the old build while it
+   downloads the new one. Reload again to see it.
 5. **Merge with "Squash and merge".** The PR title becomes the commit on `main`.
 6. **Production:** `deploy.yml` builds `main` and publishes it to the root of the
    `gh-pages` branch, which GitHub Pages serves from
@@ -124,9 +127,18 @@ Render it offline to check its level against Groan (RMS around 0.07–0.1).
   clock and corrects it through the worklet's `rate` param. Keep that in place.
 - **Worklet URL.** The worklet is imported with `?url`, so its filename is hashed. Don't
   move it to `public/`: a stale cached worklet would pair with newer main-thread code.
-- **Service worker.** Production and previews share an origin. Each worker uses a cache
-  named after its own scope, and the production worker ignores `pr-preview/`. Bump
-  `VERSION` in `public/sw.js` when the caching logic changes.
+- **Offline and updates.** The build fills in `BUILD` in `dist/sw.js` with every file
+  it emitted and a hash of them all (`vite.config.ts`). Installing the worker caches the
+  whole build, so one visit is enough to work offline, and every open is served from
+  that cache without touching the network. A new deploy installs in the background
+  (also checked whenever the app comes back to the foreground) and shows on the next
+  open. Never reload a running page when a new worker takes over. The worker keeps the
+  previous build's cache because a page still running it loads the audio worklet again
+  every time audio starts. A worker change gets a fresh cache on its own, with no
+  version to bump. Keep the `const BUILD = …;` line in `public/sw.js` on one line: the
+  build replaces it.
+- **Service worker scopes.** Production and previews share an origin. Each worker uses
+  caches named after its own scope, and the production worker ignores `pr-preview/`.
 - **Relative base.** `base: "./"` in `vite.config.ts` lets the same build work at the
   root and in any preview subfolder. Keep asset and manifest paths relative.
 - **The sound is tuned to real recordings.** The reed holds a nearly steady pitch, and
@@ -145,3 +157,5 @@ Render it offline to check its level against Groan (RMS around 0.07–0.1).
 - On the preview, on an actual phone if the change touches sensors, audio or the PWA:
   tap to start, flip both ways for each sound, background the app mid-groan (it must go
   silent) and come back.
+- If the change touches `sw.js` or the build: open the preview once, turn on airplane
+  mode, then reopen it. It must load and play.
