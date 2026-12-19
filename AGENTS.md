@@ -21,6 +21,7 @@ time. It's Vite + TypeScript with no framework, deployed to GitHub Pages.
 | `public/` | Manifest, service worker (`sw.js`), icons, `.nojekyll` |
 | `vite.config.ts` | Relative base, and the build step that writes the file list into `sw.js` |
 | `.github/workflows/` | Production deploy, PR previews, commit checks |
+| `garmin/` | Garmin Connect IQ watch app (Monkey C): the forearm is the tube. See its README |
 
 ## Commands
 
@@ -58,7 +59,7 @@ Format: `<type>(<optional scope>): <summary>`, plus an optional body and trailer
 
 - **Types:** `feat`, `fix`, `perf`, `refactor`, `style`, `docs`, `test`, `build`, `ci`,
   `chore`, `revert`.
-- **Scopes (optional):** `audio`, `physics`, `ui`, `pwa`, `ci`, `deps`, `docs`.
+- **Scopes (optional):** `audio`, `physics`, `ui`, `pwa`, `garmin`, `ci`, `deps`, `docs`.
 - **Summary:** imperative mood, lower case, no trailing period, about 72 characters max.
 - **Body:** explain *why*, wrapped at 100 characters max.
 - **Breaking changes:** `feat!: …` or a `BREAKING CHANGE:` trailer.
@@ -146,6 +147,9 @@ Render it offline to check its level against Groan (RMS around 0.07–0.1).
   flip shrinks the column and the return flip grows it. To change the sound, render it
   offline (`OfflineAudioContext` + `GroanVoice.create`) and compare spectrograms with a
   real recording rather than tuning by ear.
+- **The watch app shares the physics.** `garmin/source/Slider.mc` is a port of
+  `src/physics.ts`. Change one, change the other. The watch can only play tones, so its
+  groan is planned ahead as a pitch glide (`garmin/README.md`).
 - **Thunks need a run-up.** A weight resting against a cap stays put, and an end-cap hit
   only counts after travelling `MIN_RUN` of the tube since it last started or turned
   around, faster than `MIN_IMPACT`. Without that, a resting weight clicked on every slow

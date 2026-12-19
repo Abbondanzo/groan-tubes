@@ -27,6 +27,8 @@ use **Add to Home Screen** to install it.
 - **PWA.** Works offline after one visit, and opens from the phone's cache without
   waiting on the network. Also: manifest, portrait lock, screen wake lock while open.
 
+A Garmin watch version lives in [`garmin/`](garmin/README.md): your forearm is the tube.
+
 No motion sensor (desktop)? Drag to tilt the tube, or press **Flip** / Space / ← →.
 
 ### iPhone notes
