@@ -4,9 +4,11 @@ A Connect IQ watch app: your forearm is the groan tube. Raise your hand and the 
 slides toward your elbow with a rising groan; lower it and it slides back with a sagging
 one. Each end lands with a knock on your wrist.
 
-> **Status:** passes a strict type check against the Connect IQ SDK 9.3.1 API, and its
-> logic was checked in a simulation. It hasn't been compiled into a `.prg` or run on a
-> watch yet: that needs the SDK Manager's device files, which need a Garmin sign-in. See
+> **Status:** compiles with `monkeyc` at the strictest type check (`-l 3`) and runs in the
+> Connect IQ simulator on the Venu 4 (41 and 45 mm): the screen, sound switching, the buzz
+> toggle, the groan count and its saving, tone planning and end-cap thunks all work there
+> with simulated sensor data. The other watches in `manifest.xml` haven't been built yet
+> (their device files aren't downloaded), and nothing has run on a real watch. See
 > [Check on a real watch](#check-on-a-real-watch).
 
 ## Controls
@@ -14,7 +16,7 @@ one. Each end lands with a knock on your wrist.
 | Button | What it does |
 | --- | --- |
 | START (or tap) | Next sound: Groan, Big tube, Moo |
-| MENU (hold UP) | Buzz on/off: vibrate along with the groan |
+| MENU (hold UP), or hold a finger on the screen | Buzz on/off: vibrate along with the groan |
 | BACK | Exit (saves the groan count) |
 
 ## How it sounds
@@ -28,7 +30,7 @@ pure tone has no timbre to sweep, so the pitch glide is bigger than in the web a
 - Tones follow the watch's own setting (Settings > System > Sound and Vibe, or Alert
   Tones). With tones off, or on a watch with no speaker or beeper (vivoactive, Venu 2),
   the app buzzes the groan on your wrist instead.
-- Watches with a speaker (Venu 2 Plus, Venu 3) sound better than ones with a piezo
+- Watches with a speaker (Venu 2 Plus, Venu 3, Venu 4) sound better than ones with a piezo
   beeper (Forerunner, fēnix, Instinct), which are quiet at low pitches.
 
 ## Build and run
@@ -48,9 +50,14 @@ From a terminal, with the SDK's `bin` on your `PATH`:
 
 ```sh
 cd garmin
-monkeyc -f monkey.jungle -d fr965 -o bin/GroanTubes.prg -y /path/to/developer_key.der
-monkeydo bin/GroanTubes.prg fr965   # runs it in the simulator (start the simulator first)
+monkeyc -f monkey.jungle -d venu445mm -o bin/GroanTubes.prg -y /path/to/developer_key.der -l 3
+monkeydo bin/GroanTubes.prg venu445mm   # runs it in the simulator (start the simulator first)
 ```
+
+In the simulator, Simulation > Activity Data and its play button feed the app accelerometer
+readings. They aren't a real wrist, so they only show that the weight, the groan count and
+the tone planning work. On touch watches, click for a tap and hold the mouse button for a
+long press.
 
 The watches it builds for are listed in `manifest.xml` (any with Connect IQ 3.1 or later
 can run it). Add yours with **Monkey C: Edit Products**.

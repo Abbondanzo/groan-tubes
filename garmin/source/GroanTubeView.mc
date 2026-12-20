@@ -48,16 +48,19 @@ class GroanTubeView extends WatchUi.View {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, y0 - gap, small, _tube.preset().name, center);
 
-        var below = y0 + thick + gap;
+        // Lines below the tube hang from its bottom edge, so two-line text can't creep up
+        // over the glass.
+        var top = Graphics.TEXT_JUSTIFY_CENTER;
+        var below = y0 + thick + 8;
         if (!_tube.accelSeen) {
-            dc.drawText(w / 2, below, tiny, "Waiting for the\naccelerometer", center);
+            dc.drawText(w / 2, below, tiny, "Waiting for the\naccelerometer", top);
             return;
         }
         var n = _tube.groans;
-        dc.drawText(w / 2, below, tiny, n == 1 ? "1 groan" : n.format("%d") + " groans", center);
+        dc.drawText(w / 2, below, tiny, n == 1 ? "1 groan" : n.format("%d") + " groans", top);
         if (_tube.buzz) {
             dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w / 2, below + dc.getFontHeight(tiny), tiny, "Buzz on", center);
+            dc.drawText(w / 2, below + dc.getFontHeight(tiny), tiny, "Buzz on", top);
         }
     }
 }
@@ -82,5 +85,11 @@ class GroanTubeDelegate extends WatchUi.BehaviorDelegate {
         _tube.toggleBuzz();
         WatchUi.requestUpdate();
         return true;
+    }
+
+    // A long press on the screen does the same. Touch watches with only two buttons
+    // (Venu 4) have no MENU key.
+    function onHold(event as WatchUi.ClickEvent) as Boolean {
+        return onMenu();
     }
 }
