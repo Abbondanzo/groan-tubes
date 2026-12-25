@@ -139,6 +139,10 @@ Render it offline to check its level against Groan (RMS around 0.07–0.1).
   build replaces it.
 - **Service worker scopes.** Production and previews share an origin. Each worker uses
   caches named after its own scope, and the production worker ignores `pr-preview/`.
+- **Home-screen icon.** Keep the manifest's icons PNG only. iOS can't use an SVG on the home
+  screen, and Safari is reported to prefer an SVG entry over the PNGs, which leaves a plain
+  letter tile. `icon.svg` is only the browser-tab favicon. iOS saves the icon when the app is
+  added, so to check a change, remove the app and add it again.
 - **Relative base.** `base: "./"` in `vite.config.ts` lets the same build work at the
   root and in any preview subfolder. Keep asset and manifest paths relative.
 - **The sound is tuned to real recordings.** The reed holds a nearly steady pitch, and
