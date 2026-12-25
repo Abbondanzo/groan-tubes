@@ -7,7 +7,7 @@
 // Production and every PR preview share one origin (previews live under
 // pr-preview/pr-N/), so each deployment's worker keeps its own caches, named after its
 // scope, and the production worker leaves preview pages alone.
-const BUILD = {"version":"b54f992de0ce","files":["assets/groan-processor-DkdZ1_vK.js","assets/index-BZQ0QEEy.css","assets/index-D0WU3OQR.js","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/icon.svg","index.html","manifest.webmanifest"]};
+const BUILD = {"version":"e231f83c00cd","files":["assets/groan-processor-DkdZ1_vK.js","assets/index-BZQ0QEEy.css","assets/index-D0WU3OQR.js","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/icon.svg","index.html","manifest.webmanifest"]};
 const SCOPE = self.registration.scope;
 const CACHE = `groan-tubes ${BUILD.version} ${SCOPE}`;
 const ROOT = new URL(SCOPE).pathname;
