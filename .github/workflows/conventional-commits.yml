@@ -24,6 +24,7 @@ jobs:
             physics
             ui
             pwa
+            garmin
             ci
             deps
             docs
